@@ -8,6 +8,7 @@ interface BodyProps {
   columns?: string[];
   rowsPerPage?: number;
   breakAfterRows?: number[];
+  rowColumnWidths?: Record<number, string[]>;
   pdfBodyStyles?: React.CSSProperties;
   pdfBodyRowClassName?: string;
   pdfBodyRowStyles?: React.CSSProperties;
@@ -21,7 +22,8 @@ const PDFTableBody: React.FC<BodyProps> = ({
   columnWidths, 
   columns, 
   rowsPerPage, 
-  breakAfterRows, 
+  breakAfterRows,
+  rowColumnWidths, 
   pdfBodyStyles, 
   pdfBodyRowClassName,
   pdfBodyRowStyles,
@@ -42,7 +44,10 @@ const PDFTableBody: React.FC<BodyProps> = ({
           <PDFTableRow 
             key={i} 
             row={row} 
+            rowIndex={i}
             columnWidths={columnWidths}
+            rowColumnWidths={rowColumnWidths}
+            totalColumns={columns?.length || row.length}
             pdfBodyRowStyles={pdfBodyRowStyles}
             pdfBodyCellStyles={pdfBodyCellStyles}
             className={pdfBodyRowClassName}

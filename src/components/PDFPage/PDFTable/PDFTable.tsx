@@ -21,6 +21,7 @@ interface PDFTableProps {
   pdfHeaderRowStyles?: React.CSSProperties;
   pdfHeaderStyles?: React.CSSProperties;
   pdfTableStyles?: React.CSSProperties;
+  rowColumnWidths?: Record<number, string[]>;
   rowsPerPage?: number;
   useHeaderGroup?: boolean;
 }
@@ -44,6 +45,7 @@ const PDFTable: React.FC<PDFTableProps> = ({
   pdfHeaderRowStyles,
   pdfHeaderStyles,
   pdfTableStyles,
+  rowColumnWidths,
   rowsPerPage,
   useHeaderGroup
 }) => {
@@ -67,6 +69,7 @@ const PDFTable: React.FC<PDFTableProps> = ({
             columns={columns} 
             rowsPerPage={rowsPerPage} 
             breakAfterRows={breakAfterRows}
+            rowColumnWidths={rowColumnWidths}
             pdfBodyStyles={pdfBodyStyles}
             pdfBodyRowStyles={pdfBodyRowStyles}
             pdfBodyCellStyles={pdfBodyCellStyles}

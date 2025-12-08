@@ -17,7 +17,13 @@ function App() {
     ["Carol White", "Sales", "$95,000", "On Leave"],
     ["Carol White", "Sales", "$95,000", "On Leave"],
     ["Carol White", "Sales", "$95,000", "On Leave"],
-    ["Carol White", "Sales", "$95,000", "On Leave"],
+    [<>
+      <div style={{display: 'flex', justifyContent: 'space-around', alignItems: 'center', width: "100%"}}>
+        <div>Ola</div>
+        <div>Games</div>
+        <div>$95,000</div>
+      </div>
+    </> ],
     ["Carol White", "Sales", "$95,000", "On Leave"],
     ["Carol White", "Sales", "$95,000", "On Leave"],
     ["Carol White", "Sales", "$95,000", "On Leave"],

@@ -80,6 +80,7 @@ interface PDFTableProps {
   rowsPerPage?: number;
   breakAfterRows?: number[];
   useHeaderGroup?: boolean;
+  rowColumnWidths?: Record<number, string[]>;  // Custom column widths per row
   
   // Style Props
   pdfTableStyles?: React.CSSProperties;
@@ -89,6 +90,15 @@ interface PDFTableProps {
   pdfBodyStyles?: React.CSSProperties;
   pdfBodyRowStyles?: React.CSSProperties;
   pdfBodyCellStyles?: React.CSSProperties;
+  
+  // ClassName Props
+  className?: string;
+  pdfHeaderClassName?: string;
+  pdfHeaderRowClassName?: string;
+  pdfHeaderCellClassName?: string;
+  pdfBodyClassName?: string;
+  pdfBodyRowClassName?: string;
+  pdfBodyCellClassName?: string;
 }
 ```
 
@@ -143,6 +153,84 @@ Enable `useHeaderGroup` to repeat table headers on every printed page:
 ```
 
 This is especially useful for long reports where context is needed on every page.
+
+---
+
+## **Dynamic Column Widths Per Row**
+
+The `rowColumnWidths` prop allows you to specify custom column widths for specific rows. This is particularly useful when:
+- A row has fewer columns than the header and needs proper colspan
+- You want different column proportions for certain rows
+- You need to create summary or merged rows
+
+### **Basic Usage**
+
+```tsx
+<PDFTable 
+  columns={["Name", "Email", "Phone", "Status"]}
+  columnWidths={["25%", "35%", "20%", "20%"]}  // Default widths for 4 columns
+  data={[
+    ["John Doe", "john@example.com", "555-1234", "Active"],
+    ["Jane Smith", "jane@example.com", "555-5678", "Active"],
+    ["Total Users: 2"],  // Only 1 column - will span full width
+  ]}
+  rowColumnWidths={{
+    2: ["100%"]  // Row index 2 uses full width for its single column
+  }}
+/>
+```
+
+### **Multiple Custom Rows**
+
+```tsx
+<PDFTable 
+  columns={["Q1", "Q2", "Q3", "Q4"]}
+  columnWidths={["25%", "25%", "25%", "25%"]}
+  data={[
+    ["$10K", "$15K", "$20K", "$18K"],
+    ["Section Total: $63K"],  // 1 column
+    ["$12K", "$14K", "$16K", "$19K"],
+    ["Section Total: $61K"],  // 1 column
+    ["Annual Total: $124K"],  // 1 column
+  ]}
+  rowColumnWidths={{
+    1: ["100%"],   // Row 1: full width
+    3: ["100%"],   // Row 3: full width
+    4: ["100%"]    // Row 4: full width
+  }}
+  pdfBodyRowStyles={{ textAlign: "center" }}
+/>
+```
+
+### **Custom Widths for Multi-Column Rows**
+
+You can also use `rowColumnWidths` to specify different proportions for rows with multiple columns:
+
+```tsx
+<PDFTable 
+  columns={["Item", "Details", "Price", "Qty"]}
+  columnWidths={["25%", "35%", "20%", "20%"]}
+  data={[
+    ["Product A", "Description of product A", "$29.99", "5"],
+    ["Product B", "Description of product B", "$39.99", "3"],
+    ["Subtotal", "$249.90"],  // 2 columns
+    ["Tax (10%)", "$24.99"],  // 2 columns
+    ["Grand Total", "$274.89"],  // 2 columns
+  ]}
+  rowColumnWidths={{
+    2: ["50%", "50%"],  // Row 2: equal split for 2 columns
+    3: ["50%", "50%"],  // Row 3: equal split
+    4: ["50%", "50%"]   // Row 4: equal split
+  }}
+/>
+```
+
+### **How It Works**
+
+1. **Default Behavior**: Without `rowColumnWidths`, all rows use the `columnWidths` prop
+2. **Custom Widths**: When specified for a row index, that row uses the custom widths instead
+3. **Automatic Colspan**: If a row has fewer cells than the total number of columns, each cell automatically gets a colspan to fill the available space
+4. **Flexibility**: You can mix and match - some rows use defaults, others use custom widths
 
 ---
 
