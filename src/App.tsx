@@ -12,9 +12,9 @@ function App() {
     ["David Brown", "Engineering", "$115,000", "Active"],
     ["Eva Green", "HR", "$75,000", "Active"],
     ["Carol White", "Sales", "$95,000", "On Leave"],
-    ["Carol White", "Sales", "$95,000", "On Leave"],
-    ["Carol White", "Sales", "$95,000", "On Leave"],
-    ["Carol White", "Sales", "$95,000", "On Leave"],
+    ["Carol", "Sales", "$95,000", "On Leave"],
+    ["Sarthak Gupta", "Sales", "$95,000", "On Leave"],
+    ["Umar", "Sales", "$95,000", "On Leave"],
     ["Carol White", "Sales", "$95,000", "On Leave"],
     ["Carol White", "Sales", "$95,000", "On Leave"],
     [<>
